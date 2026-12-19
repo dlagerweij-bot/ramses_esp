@@ -10,6 +10,11 @@ jobs:
           esp_idf_version: latest
           target: esp32s3
           command: idf.py build
+      - name: Decode Backtrace
+        run: |
+          ADDR2LINE=$(find / -name "xtensa-esp32s3-elf-addr2line" 2>/dev/null | head -n 1)
+          $ADDR2LINE -pfiaC -e build/ramses_esp.elf 0x420193AD 0x420193F6 0x420194E5 0x42015A51
+
       - uses: actions/upload-artifact@v4
         with:
           name: ramses_esp_4mb
