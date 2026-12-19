@@ -271,6 +271,7 @@ static void wifi_start( struct wifi_data *ctxt ) {
   ESP_ERROR_CHECK( esp_wifi_set_mode( WIFI_MODE_STA ) );
   ESP_ERROR_CHECK( esp_wifi_set_config( WIFI_IF_STA, &ctxt->station_config ) );
   ESP_ERROR_CHECK( esp_wifi_start() );
+  esp_wifi_set_max_tx_power( 52 );
 }
 
 static void wifi_state_machine( struct wifi_data *ctxt ) {
@@ -315,6 +316,7 @@ static void wifi_state_machine( struct wifi_data *ctxt ) {
     break;
 
   case WIFI_FAILED:
+    vTaskDelay( pdMS_TO_TICKS(5000) );
     ctxt->state = WIFI_RESTART;
     break;
 
