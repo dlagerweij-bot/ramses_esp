@@ -53,5 +53,5 @@ uint8_t platform( void ) {
 
   if( pins >= sizeof(platforms) ) pins = 0;	// Ddefault to GW only
 
-  return platforms_GW;
+  return PLATFORM_GW;
 }
