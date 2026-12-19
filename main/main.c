@@ -45,8 +45,8 @@ void app_main(void)
   ESP_ERROR_CHECK( esp_event_loop_create_default() );
 
   ramses_debug_init();
-  ramses_led_init();
-  ramses_buttons_init( CONFIG_HOST_CORE );
+  // ramses_led_init();
+  // ramses_buttons_init( CONFIG_HOST_CORE );
   ramses_nvs_init();
   ramses_network_init( CONFIG_HOST_CORE );
 
