@@ -55,7 +55,7 @@ menu "CC1101 Configuration"
 	config CC_GDO2_GPIO
 		int "CC1101 GDO2 GPIO"
 		range 0 CC_GPIO_RANGE_MAX
-		default 2 if IDF_TARGET_ESP32S3
+		default -1 if IDF_TARGET_ESP32S3
 		help
 			Pin Number to be used as the GDO0 signal.
 
