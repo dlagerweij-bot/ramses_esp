@@ -115,10 +115,12 @@ static struct wifi_data *wifi_ctxt( void ) {
          * If you want to connect the device to deprecated WEP/WPA networks, Please set the threshold value
          * to WIFI_AUTH_WEP/WIFI_AUTH_WPA_PSK and set the password with length and format matching to
          * WIFI_AUTH_WEP/WIFI_AUTH_WPA_PSK standards.
-         */
-        .threshold.authmode = SCAN_AUTH_MODE_THRESHOLD,
-        .sae_pwe_h2e = SAE_MODE,
-        .sae_h2e_identifier = H2E_IDENTIFIER,
+        .threshold.authmode = WIFI_AUTH_OPEN,
+        .pmf_cfg = {
+          .capable = true,
+          .required = false
+        },
+
       },
     },
     .restart = false,
