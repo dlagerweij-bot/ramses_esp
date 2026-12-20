@@ -36,4 +36,15 @@ menu "RAMSES_ESP configuration"
         help
         	FUNC button hold fore restart (Sec)
 
+config CC_GDO0_GPIO
+    int "CC1101 GDO0 GPIO"
+    range 0 CC_GPIO_RANGE_MAX
+    default 4 if IDF_TARGET_ESP32S3
+
+config CC_GDO2_GPIO
+    int "CC1101 GDO2 GPIO"
+    range 0 CC_GPIO_RANGE_MAX
+    default 5 if IDF_TARGET_ESP32S3
+
+
 endmenu
