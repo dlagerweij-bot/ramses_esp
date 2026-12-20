@@ -10,11 +10,13 @@ jobs:
           esp_idf_version: latest
           target: esp32s3
           command: idf.py build
-      - name: Decode Backtrace
-        continue-on-error: true
-        run: |
-          sudo apt-get update && sudo apt-get install -y binutils-multiarch
-          objdump -d -S build/ramses_esp.elf | grep -B 5 -A 10 -E "420193ad|420193f6|420194e5|42015a51" || true
+      - uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v5.4
+          target: esp32s3
+          command: |
+            idf.py build
+            xtensa-esp32s3-elf-addr2line -pfiaC -e build/ramses_esp.elf 0x420193AD 0x420193F6 0x420194E5 0x42015A51 || true
       - uses: actions/upload-artifact@v4
         with:
           name: ramses_esp_4mb
