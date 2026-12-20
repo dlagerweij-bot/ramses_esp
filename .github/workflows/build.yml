@@ -11,10 +11,10 @@ jobs:
           target: esp32s3
           command: idf.py build
       - name: Decode Backtrace
+        continue-on-error: true
         run: |
-          ADDR2LINE=$(find / -name "xtensa-esp32s3-elf-addr2line" 2>/dev/null | head -n 1)
-          $ADDR2LINE -pfiaC -e build/ramses_esp.elf 0x420193AD 0x420193F6 0x420194E5 0x42015A51
-
+          sudo apt-get update && sudo apt-get install -y binutils-multiarch
+          objdump -d -S build/ramses_esp.elf | grep -B 5 -A 10 -E "420193ad|420193f6|420194e5|42015a51" || true
       - uses: actions/upload-artifact@v4
         with:
           name: ramses_esp_4mb
